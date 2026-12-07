@@ -5,6 +5,8 @@ Dois programas em C:
 - **`gerar`**: recebe um identificador de 8 dígitos e cria uma imagem PBM com o código de barras EAN-8.
 - **`extrair`**: lê uma imagem PBM com um código de barras EAN-8 e imprime o identificador.
 
+- Testar no navegador: acesse a versão interativa em ranixx1.github.io/ean8WithPBM (compilada para WebAssembly via GitHub Actions).
+
 ## Requisitos
 
 - `gcc` e `make` (Linux, macOS ou WSL no Windows).
