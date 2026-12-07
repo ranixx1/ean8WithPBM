@@ -118,3 +118,4 @@ exemplos/                          imagem de exemplo
 - Só o formato PBM.
 - Os dígitos não são desenhados abaixo das barras.
 - O `extrair` espera o código na horizontal e sem rotação.
+- É necessário uma extensão para transformar o .pbm de binário para uma imagem.
