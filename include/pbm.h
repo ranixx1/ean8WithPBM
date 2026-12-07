@@ -14,4 +14,8 @@ Imagem *imagem_criar(int largura, int altura);
 /* Libera a imagem e seus pixels. Aceita NULL. */
 void imagem_liberar(Imagem *img);
 
+/* Acesso a um pixel (sem checar limites; o chamador garante). */
+unsigned char imagem_get(const Imagem *img, int x, int y);
+void imagem_set(Imagem *img, int x, int y, unsigned char valor);
+
 #endif
