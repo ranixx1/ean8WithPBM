@@ -68,3 +68,32 @@ static int achar_digito(const char *bits, const char *tabela[10]) {
             return d;
     return -1;
 }
+
+Ean8Status ean8_decodificar(const char *modulos, char *id) {
+    /* Posições de cada parte dentro dos 67 módulos. */
+    const int POS_L = 3, POS_CENTRO = 31, POS_R = 36, POS_FIM = 64;
+
+    if (strncmp(modulos, MARCADOR_BORDA, 3) != 0 ||
+        strncmp(modulos + POS_CENTRO, MARCADOR_CENTRO, 5) != 0 ||
+        strncmp(modulos + POS_FIM, MARCADOR_BORDA, 3) != 0)
+        return EAN8_MARCADOR_INVALIDO;
+
+    for (int i = 0; i < 4; i++) {
+        int d = achar_digito(modulos + POS_L + i * TAM_DIGITO, L_CODE);
+        if (d < 0) return EAN8_DIGITO_DESCONHECIDO;
+        id[i] = (char)('0' + d);
+    }
+    for (int i = 0; i < 4; i++) {
+        int d = achar_digito(modulos + POS_R + i * TAM_DIGITO, R_CODE);
+        if (d < 0) return EAN8_DIGITO_DESCONHECIDO;
+        id[4 + i] = (char)('0' + d);
+    }
+    id[EAN8_DIGITOS] = '\0';
+
+    if (ean8_calcular_verificador(id) != id[7] - '0')
+        return EAN8_VERIFICADOR_INVALIDO;
+
+    return EAN8_OK;
+}
+
+
