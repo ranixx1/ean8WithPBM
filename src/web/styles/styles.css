@@ -1,149 +1,158 @@
-:root {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --ok: #22c55e;
-  --err: #ef4444;
-  --border: #334155;
-}
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  padding: 2rem 1rem;
+  padding: 16px;
+  background-color: #c0c0c0;
+  color: #000000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
 }
 
 .container {
-  max-width: 820px;
+  max-width: 780px;
   margin: 0 auto;
-  display: grid;
-  gap: 1.5rem;
+}
+
+header {
+  background-color: #000080;
+  color: #ffffff;
+  padding: 8px 10px;
+  border: 2px outset #dfdfdf;
+  margin-bottom: 14px;
 }
 
 h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.6rem;
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .subtitle {
-  color: var(--muted);
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 12px;
+  color: #e0e0e0;
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background-color: #d4d0c8;
+  border: 2px outset #ffffff;
+  padding: 12px;
+  margin-bottom: 14px;
 }
 
 .card h2 {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
+  margin: 0 0 10px 0;
+  padding: 3px 6px;
+  background-color: #808080;
+  color: #ffffff;
+  font-size: 14px;
+  border: 1px solid #000000;
 }
 
 .grid-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1rem;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.85rem;
-  color: var(--muted);
+  gap: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #000000;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="file"] {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.7rem;
-  font-size: 0.95rem;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px inset #808080;
+  padding: 4px 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 8px;
   align-items: center;
 }
 
 button {
-  background: var(--accent);
-  color: #0f172a;
-  border: none;
-  border-radius: 8px;
-  padding: 0.6rem 1rem;
-  font-weight: 600;
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 2px outset #ffffff;
+  padding: 5px 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 0.9rem;
+}
+
+button:active:not(:disabled) {
+  border-style: inset;
+  padding: 6px 9px 4px 11px;
 }
 
 button.secondary {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
+  background-color: #b8b8b8;
 }
 
 button:disabled {
-  opacity: 0.5;
+  color: #666666;
   cursor: not-allowed;
 }
 
 .preview-box {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: #0b1120;
-  border-radius: 8px;
-  border: 1px dashed var(--border);
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 2px inset #808080;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 8px;
 }
 
 canvas {
-  background: #ffffff;
+  background-color: #ffffff;
   image-rendering: pixelated;
   max-width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #000000;
 }
 
 .info-text {
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: #333333;
+  font-size: 12px;
 }
 
 .msg {
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  font-family: monospace;
+  margin-top: 8px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: "Courier New", Courier, monospace;
+  background-color: #ffffff;
+  border: 1px solid #808080;
 }
 
 .ok {
-  color: var(--ok);
+  color: #006400;
+  font-weight: bold;
 }
 
 .err {
-  color: var(--err);
+  color: #990000;
+  font-weight: bold;
 }
 
 .muted {
-  color: var(--muted);
+  color: #444444;
 }
