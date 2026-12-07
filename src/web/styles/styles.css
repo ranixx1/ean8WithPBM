@@ -1,164 +1,168 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 16px;
-  background-color: #c0c0c0;
-  color: #000000;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 14px;
+    margin: 0;
+    padding: 16px;
+    background-color: #c0c0c0;
+    color: #000000;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
 }
 
 .container {
-  max-width: 780px;
-  margin: 0 auto;
+    max-width: 780px;
+    margin: 0 auto;
 }
 
 header {
-  background-color: #000080;
-  color: #ffffff;
-  padding: 8px 10px;
-  border: 2px outset #dfdfdf;
-  margin-bottom: 14px;
+    background-color: #000080;
+    color: #ffffff;
+    padding: 8px 10px;
+    border: 2px outset #dfdfdf;
+    margin-bottom: 14px;
 }
 
 h1 {
-  margin: 0 0 4px 0;
-  font-size: 18px;
-  font-weight: bold;
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .subtitle {
-  margin: 0;
-  font-size: 12px;
-  color: #e0e0e0;
+    margin: 0;
+    font-size: 12px;
+    color: #e0e0e0;
 }
 
 .card {
-  background-color: #d4d0c8;
-  border: 2px outset #ffffff;
-  padding: 12px;
-  margin-bottom: 14px;
+    background-color: #d4d0c8;
+    border: 2px outset #ffffff;
+    padding: 12px;
+    margin-bottom: 14px;
 }
 
 .card h2 {
-  margin: 0 0 10px 0;
-  padding: 3px 6px;
-  background-color: #808080;
-  color: #ffffff;
-  font-size: 14px;
-  border: 1px solid #000000;
+    margin: 0 0 10px 0;
+    padding: 3px 6px;
+    background-color: #808080;
+    color: #ffffff;
+    font-size: 14px;
+    border: 1px solid #000000;
 }
 
 .grid-form {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 560px) {
-  .grid-form {
-    grid-template-columns: 1fr;
-  }
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
 label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #000000;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="file"] {
-  background-color: #ffffff;
-  color: #000000;
-  border: 2px inset #808080;
-  padding: 4px 6px;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 13px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px inset #808080;
+    padding: 4px 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    .actions button {
+        width: 100%;
+    }
+
+    @media (max-width: 560px) {
+        .actions {
+            grid-template-columns: 1fr;
+        }
+
+    }
 }
 
 button {
-  background-color: #c0c0c0;
-  color: #000000;
-  border: 2px outset #ffffff;
-  padding: 5px 10px;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
+    background-color: #c0c0c0;
+    color: #000000;
+    border: 2px outset #ffffff;
+    padding: 5px 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 button:active:not(:disabled) {
-  border-style: inset;
-  padding: 6px 9px 4px 11px;
+    border-style: inset;
+    padding: 6px 9px 4px 11px;
 }
 
 button.secondary {
-  background-color: #b8b8b8;
+    background-color: #b8b8b8;
 }
 
 button:disabled {
-  color: #666666;
-  cursor: not-allowed;
+    color: #666666;
+    cursor: not-allowed;
 }
 
 .preview-box {
-  margin-top: 12px;
-  padding: 10px;
-  background-color: #ffffff;
-  border: 2px inset #808080;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 2px inset #808080;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
 canvas {
-  background-color: #ffffff;
-  image-rendering: pixelated;
-  max-width: 100%;
-  border: 1px solid #000000;
+    background-color: #ffffff;
+    image-rendering: pixelated;
+    max-width: 100%;
+    border: 1px solid #000000;
 }
 
 .info-text {
-  color: #333333;
-  font-size: 12px;
+    color: #333333;
+    font-size: 12px;
 }
 
 .msg {
-  margin-top: 8px;
-  padding: 4px 6px;
-  font-size: 12px;
-  font-family: "Courier New", Courier, monospace;
-  background-color: #ffffff;
-  border: 1px solid #808080;
+    margin-top: 8px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-family: "Courier New", Courier, monospace;
+    background-color: #ffffff;
+    border: 1px solid #808080;
 }
 
 .ok {
-  color: #006400;
-  font-weight: bold;
+    color: #006400;
+    font-weight: bold;
 }
 
 .err {
-  color: #990000;
-  font-weight: bold;
+    color: #990000;
+    font-weight: bold;
 }
 
 .muted {
-  color: #444444;
+    color: #444444;
 }
