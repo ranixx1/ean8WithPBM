@@ -61,6 +61,10 @@ void ean8_codificar(const char *id, char *modulos) {
     *p = '\0';
 }
 
-
-
-
+/* Procura qual dígito (0-9) tem o padrão 'bits' na tabela. -1 se não achar. */
+static int achar_digito(const char *bits, const char *tabela[10]) {
+    for (int d = 0; d < 10; d++)
+        if (strncmp(bits, tabela[d], TAM_DIGITO) == 0)
+            return d;
+    return -1;
+}
