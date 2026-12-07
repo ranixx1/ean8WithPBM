@@ -73,3 +73,44 @@ static int ler_inteiro(FILE *f, int *valor) {
     *valor = (int)n;
     return 0;
 }
+
+Imagem *imagem_ler_pbm(const char *nome_arquivo) {
+    FILE *f = fopen(nome_arquivo, "r");
+    if (f == NULL) return NULL;
+
+    /* Número mágico "P1" seguido de espaço em branco */
+    int largura, altura;
+    if (fgetc(f) != 'P' || fgetc(f) != '1' || !isspace(fgetc(f)) ||
+        ler_inteiro(f, &largura) != 0 || ler_inteiro(f, &altura) != 0 ||
+        largura == 0 || altura == 0) {
+        fclose(f);
+        return NULL;
+    }
+
+    Imagem *img = imagem_criar(largura, altura);
+    if (img == NULL) {
+        fclose(f);
+        return NULL;
+    }
+
+    /* Pixels podem ou não ter espaços/quebras entre eles: ignoramos
+     * espaço em branco e aceitamos só '0' e '1'. */
+    size_t total = (size_t)largura * altura, lidos = 0;
+    int c;
+    while (lidos < total && (c = fgetc(f)) != EOF) {
+        if (c == '0' || c == '1') {
+            img->pixels[lidos++] = (unsigned char)(c - '0');
+        } else if (!isspace(c)) {
+            imagem_liberar(img);   /* caractere estranho: arquivo inválido */
+            fclose(f);
+            return NULL;
+        }
+    }
+    fclose(f);
+
+    if (lidos < total) {           /* faltaram pixels */
+        imagem_liberar(img);
+        return NULL;
+    }
+    return img;
+}
