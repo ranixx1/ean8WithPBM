@@ -44,4 +44,23 @@ Ean8Status ean8_validar(const char *id) {
     return EAN8_OK;
 }
 
+void ean8_codificar(const char *id, char *modulos) {
+    char *p = modulos;
+
+    memcpy(p, MARCADOR_BORDA, 3);   p += 3;
+    for (int i = 0; i < 4; i++) {   /* 4 primeiros: L-code */
+        memcpy(p, L_CODE[id[i] - '0'], TAM_DIGITO);
+        p += TAM_DIGITO;
+    }
+    memcpy(p, MARCADOR_CENTRO, 5);  p += 5;
+    for (int i = 4; i < 8; i++) {   /* 4 últimos: R-code */
+        memcpy(p, R_CODE[id[i] - '0'], TAM_DIGITO);
+        p += TAM_DIGITO;
+    }
+    memcpy(p, MARCADOR_BORDA, 3);   p += 3;
+    *p = '\0';
+}
+
+
+
 
