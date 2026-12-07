@@ -18,3 +18,12 @@ static const char *R_CODE[10] = {
 static const char *MARCADOR_BORDA  = "101";   /* início e fim */
 static const char *MARCADOR_CENTRO = "01010";
 
+int ean8_calcular_verificador(const char *id) {
+    int soma = 0;
+    for (int i = 0; i < 7; i++) {
+        int digito = id[i] - '0';
+        /* A spec conta índices a partir de 1 (ímpar = peso 3).*/
+        soma += (i % 2 == 0) ? 3 * digito : digito;
+    }
+    return (10 - soma % 10) % 10;
+}
