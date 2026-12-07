@@ -18,4 +18,11 @@ void imagem_liberar(Imagem *img);
 unsigned char imagem_get(const Imagem *img, int x, int y);
 void imagem_set(Imagem *img, int x, int y, unsigned char valor);
 
+/* Grava em PBM P1 (ASCII). Retorna 0 se ok, -1 se erro. */
+int imagem_salvar_pbm(const Imagem *img, const char *nome_arquivo);
+
+/* Lê um PBM P1. Retorna NULL se o arquivo não existe ou é inválido. */
+Imagem *imagem_ler_pbm(const char *nome_arquivo);
+
+
 #endif
