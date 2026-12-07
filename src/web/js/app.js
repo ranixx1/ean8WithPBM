@@ -31,7 +31,6 @@ function parsearPbmP1(texto) {
         .filter(Boolean)
         .join("\n");
 
-    // Pega cabeçalho: P1, largura, altura
     const cabecalhoMatch = semComentarios.match(/^P1\s+(\d+)\s+(\d+)\s+([\s\S]*)$/);
     if (!cabecalhoMatch) {
         throw new Error("Formato inválido: esperado cabeçalho PBM P1.");
@@ -45,20 +44,27 @@ function parsearPbmP1(texto) {
         throw new Error("Dimensões inválidas no PBM.");
     }
 
-    // Extrai cada dígito 0 ou 1, funcione com espaços, quebras de linha ou colado
-    const pixels = corpoPixels.match(/[01]/g) || [];
+    const totalEsperado = largura * altura;
+    const pixelsEncontrados = corpoPixels.match(/[01]/g) || [];
+    const incompleto = pixelsEncontrados.length < totalEsperado;
 
-    if (pixels.length < largura * altura) {
-        throw new Error(
-            `Quantidade de pixels insuficiente no PBM (${pixels.length}/${largura * altura}).`
-        );
+    const pixels = pixelsEncontrados.slice(0, totalEsperado);
+    while (pixels.length < totalEsperado) {
+        pixels.push("0");
     }
 
-    return { largura, altura, pixels };
+    return {
+        largura,
+        altura,
+        pixels,
+        incompleto,
+        totalEncontrado: pixelsEncontrados.length,
+        totalEsperado,
+    };
 }
-
 function desenharPbmNoCanvas(textoPbm) {
-    const { largura, altura, pixels } = parsearPbmP1(textoPbm);
+    const { largura, altura, pixels, incompleto, totalEncontrado, totalEsperado } =
+        parsearPbmP1(textoPbm);
     const canvas = document.getElementById("canvas-pbm");
     const escala = largura < 300 ? 2 : 1;
     canvas.width = largura * escala;
@@ -77,8 +83,11 @@ function desenharPbmNoCanvas(textoPbm) {
         }
     }
 
+    const sufixo = incompleto
+        ? ` — aviso: ${totalEncontrado}/${totalEsperado} pixels no PBM`
+        : "";
     document.getElementById("info-pbm").textContent =
-        `Imagem ${largura}×${altura} px (exibida com escala ${escala}x)`;
+        `Imagem ${largura}×${altura} px (escala ${escala}x)${sufixo}`;
 }
 
 function rodarExtracaoDeBytes(bytes) {
