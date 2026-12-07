@@ -51,3 +51,25 @@ int imagem_salvar_pbm(const Imagem *img, const char *nome_arquivo) {
     /* fclose também pode falhar (disco cheio, por exemplo) */
     return fclose(f) == 0 ? 0 : -1;
 }
+
+/* Pula espaços e comentários (# até o fim da linha) e lê um inteiro positivo.
+ * Retorna 0 se ok, -1 se não houver número. */
+static int ler_inteiro(FILE *f, int *valor) {
+    int c;
+    do {
+        c = fgetc(f);
+        if (c == '#')
+            while (c != '\n' && c != EOF) c = fgetc(f);
+    } while (c != EOF && isspace(c));
+
+    if (!isdigit(c)) return -1;
+
+    long n = 0;
+    while (isdigit(c)) {
+        n = n * 10 + (c - '0');
+        if (n > DIMENSAO_MAXIMA) return -1;
+        c = fgetc(f);
+    }
+    *valor = (int)n;
+    return 0;
+}
