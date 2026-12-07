@@ -28,15 +28,15 @@ jobs:
           version: latest
 
       - name: Build WebAssembly bundle
-              run: |
-                mkdir -p dist
-                emcc src/wasm_api.c src/comum/ean8.c src/comum/pbm.c \
-                  -Iinclude \
-                  -o dist/ean8.js \
-                  -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","FS"]' \
-                  -s ALLOW_MEMORY_GROWTH=1 \
-                  -O2
-                cp -r src/web/* dist/
+        run: |
+          mkdir -p dist
+          emcc src/wasm_api.c src/comum/ean8.c src/comum/pbm.c \
+            -Iinclude \
+            -o dist/ean8.js \
+            -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","FS"]' \
+            -s ALLOW_MEMORY_GROWTH=1 \
+            -O2
+          cp -r src/web/* dist/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
