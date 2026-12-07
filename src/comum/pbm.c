@@ -28,3 +28,11 @@ void imagem_liberar(Imagem *img) {
     free(img->pixels);
     free(img);
 }
+
+unsigned char imagem_get(const Imagem *img, int x, int y) {
+    return img->pixels[(size_t)y * img->largura + x];
+}
+
+void imagem_set(Imagem *img, int x, int y, unsigned char valor) {
+    img->pixels[(size_t)y * img->largura + x] = valor;
+}
