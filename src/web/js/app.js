@@ -5,11 +5,14 @@ var Module = {
     onRuntimeInitialized() {
         wasmPronto = true;
         const st = document.getElementById("status-wasm");
-        st.textContent = "WebAssembly pronto!";
-        st.className = "msg ok";
+        if (st) {
+            st.textContent = "WebAssembly pronto!";
+            st.className = "msg ok";
+        }
 
         ["btn-gerar", "btn-dv", "file-pbm", "btn-extrair"].forEach((id) => {
-            document.getElementById(id).disabled = false;
+            const el = document.getElementById(id);
+            if (el) el.disabled = false;
         });
     },
 };
@@ -62,6 +65,7 @@ function parsearPbmP1(texto) {
         totalEsperado,
     };
 }
+
 function desenharPbmNoCanvas(textoPbm) {
     const { largura, altura, pixels, incompleto, totalEncontrado, totalEsperado } =
         parsearPbmP1(textoPbm);
@@ -92,6 +96,8 @@ function desenharPbmNoCanvas(textoPbm) {
 
 function rodarExtracaoDeBytes(bytes) {
     const msg = document.getElementById("msg-extrair");
+    if (!msg) return;
+
     const entradaVirtual = "/entrada.pbm";
     Module.FS.writeFile(entradaVirtual, bytes);
 
@@ -106,91 +112,112 @@ function rodarExtracaoDeBytes(bytes) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("btn-dv").addEventListener("click", () => {
-        const input = document.getElementById("ean-input");
-        const base7 = input.value.trim().slice(0, 7);
-        const dv = calcularDigitoVerificadorJS(base7);
-        const msg = document.getElementById("msg-gerar");
+    const btnDv = document.getElementById("btn-dv");
+    if (btnDv) {
+        btnDv.addEventListener("click", () => {
+            const input = document.getElementById("ean-input");
+            const base7 = input.value.trim().slice(0, 7);
+            const dv = calcularDigitoVerificadorJS(base7);
+            const msg = document.getElementById("msg-gerar");
 
-        if (dv === null) {
-            msg.textContent = "Digite exatamente 7 dígitos numéricos para calcular o verificador.";
-            msg.className = "msg err";
-            return;
-        }
+            if (dv === null) {
+                msg.textContent = "Digite exatamente 7 dígitos numéricos para calcular o verificador.";
+                msg.className = "msg err";
+                return;
+            }
 
-        input.value = base7 + String(dv);
-        msg.textContent = `Dígito verificador calculado: ${dv} -> ${input.value}`;
-        msg.className = "msg ok";
-    });
+            input.value = base7 + String(dv);
+            msg.textContent = `Dígito verificador calculado: ${dv} -> ${input.value}`;
+            msg.className = "msg ok";
+        });
+    }
 
-    document.getElementById("btn-gerar").addEventListener("click", () => {
-        if (!wasmPronto) return;
+    const btnGerar = document.getElementById("btn-gerar");
+    if (btnGerar) {
+        btnGerar.addEventListener("click", () => {
+            if (!wasmPronto) return;
 
-        const id = document.getElementById("ean-input").value.trim();
-        const margem = Number(document.getElementById("margem-input").value);
-        const area = Number(document.getElementById("area-input").value);
-        const altura = Number(document.getElementById("altura-input").value);
-        const msg = document.getElementById("msg-gerar");
+            const id = document.getElementById("ean-input").value.trim();
+            const margem = Number(document.getElementById("margem-input").value);
+            const area = Number(document.getElementById("area-input").value);
+            const altura = Number(document.getElementById("altura-input").value);
+            const msg = document.getElementById("msg-gerar");
 
-        const saidaVirtual = "/saida.pbm";
-        try {
-            Module.FS.unlink(saidaVirtual);
-        } catch (_) { }
+            const saidaVirtual = "/saida.pbm";
+            try {
+                Module.FS.unlink(saidaVirtual);
+            } catch (_) {}
 
-        const code = Module.ccall(
-            "web_gerar",
-            "number",
-            ["string", "number", "number", "number", "string"],
-            [id, margem, area, altura, saidaVirtual]
-        );
+            const code = Module.ccall(
+                "web_gerar",
+                "number",
+                ["string", "number", "number", "number", "string"],
+                [id, margem, area, altura, saidaVirtual]
+            );
 
-        const detalhe = Module.ccall("web_ultima_mensagem", "string", [], []);
-        if (code !== 0) {
-            msg.textContent = `Erro: ${detalhe}`;
-            msg.className = "msg err";
-            return;
-        }
+            const detalhe = Module.ccall("web_ultima_mensagem", "string", [], []);
+            if (code !== 0) {
+                msg.textContent = `Erro: ${detalhe}`;
+                msg.className = "msg err";
+                return;
+            }
 
-        const bytes = Module.FS.readFile(saidaVirtual, { encoding: "binary" });
-        ultimoPbmBytes = bytes;
-        const texto = new TextDecoder().decode(bytes);
-        desenharPbmNoCanvas(texto);
+            const bytes = Module.FS.readFile(saidaVirtual, { encoding: "binary" });
+            ultimoPbmBytes = bytes;
+            const texto = new TextDecoder().decode(bytes);
+            desenharPbmNoCanvas(texto);
 
-        msg.textContent = `Gerado com sucesso: ${detalhe}`;
-        msg.className = "msg ok";
-        document.getElementById("btn-baixar").disabled = false;
-        document.getElementById("btn-testar-gerado").disabled = false;
-    });
+            msg.textContent = `Gerado com sucesso: ${detalhe}`;
+            msg.className = "msg ok";
 
-    document.getElementById("btn-baixar").addEventListener("click", () => {
-        if (!ultimoPbmBytes) return;
-        const blob = new Blob([ultimoPbmBytes], { type: "image/x-portable-bitmap" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const id = document.getElementById("ean-input").value.trim() || "codigo";
-        a.href = url;
-        a.download = `ean8-${id}.pbm`;
-        a.click();
-        URL.revokeObjectURL(url);
-    });
+            const btnBaixar = document.getElementById("btn-baixar");
+            if (btnBaixar) btnBaixar.disabled = false;
 
-    document.getElementById("btn-testar-gerado").addEventListener("click", () => {
-        if (!ultimoPbmBytes) return;
-        rodarExtracaoDeBytes(ultimoPbmBytes);
-    });
+            const btnTestar = document.getElementById("btn-testar-gerado");
+            if (btnTestar) btnTestar.disabled = false;
+        });
+    }
 
-    document.getElementById("btn-extrair").addEventListener("click", () => {
-        const fileInput = document.getElementById("file-pbm");
-        const msg = document.getElementById("msg-extrair");
-        if (!fileInput.files || fileInput.files.length === 0) {
-            msg.textContent = "Selecione um arquivo .pbm primeiro.";
-            msg.className = "msg err";
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-            rodarExtracaoDeBytes(new Uint8Array(reader.result));
-        };
-        reader.readAsArrayBuffer(fileInput.files[0]);
-    });
+    const btnBaixar = document.getElementById("btn-baixar");
+    if (btnBaixar) {
+        btnBaixar.addEventListener("click", () => {
+            if (!ultimoPbmBytes) return;
+            const blob = new Blob([ultimoPbmBytes], { type: "image/x-portable-bitmap" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const id = document.getElementById("ean-input").value.trim() || "codigo";
+            a.href = url;
+            a.download = `ean8-${id}.pbm`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    }
+
+    const btnTestarGerado = document.getElementById("btn-testar-gerado");
+    if (btnTestarGerado) {
+        btnTestarGerado.addEventListener("click", () => {
+            if (!ultimoPbmBytes) return;
+            rodarExtracaoDeBytes(ultimoPbmBytes);
+        });
+    }
+
+    const btnExtrair = document.getElementById("btn-extrair");
+    if (btnExtrair) {
+        btnExtrair.addEventListener("click", () => {
+            const fileInput = document.getElementById("file-pbm");
+            const msg = document.getElementById("msg-extrair");
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                if (msg) {
+                    msg.textContent = "Selecione um arquivo .pbm primeiro.";
+                    msg.className = "msg err";
+                }
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                rodarExtracaoDeBytes(new Uint8Array(reader.result));
+            };
+            reader.readAsArrayBuffer(fileInput.files[0]);
+        });
+    }
 });
