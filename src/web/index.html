@@ -1,68 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EAN-8 com PBM — Interativo (WebAssembly)</title>
-  <link rel="stylesheet" href="styles/styles.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EAN-8 com PBM — Interativo (WebAssembly)</title>
+    <link rel="stylesheet" href="styles/styles.css" />
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <h1>EAN-8 com PBM</h1>
-      <p class="subtitle">Seu código C compilado para WebAssembly rodando direto no navegador.</p>
-      <p id="status-wasm" class="msg muted">Carregando módulo WebAssembly...</p>
-    </header>
+    <div class="container">
+        <header>
+            <h1>EAN-8 com PBM</h1>
+            <p class="subtitle">Seu código C compilado para WebAssembly rodando direto no navegador.</p>
+            <p id="status-wasm" class="msg muted">Carregando módulo WebAssembly...</p>
+        </header>
 
-    <!-- GERAR -->
-    <section class="card">
-      <h2>1. Gerar código de barras (.PBM)</h2>
-      <div class="grid-form">
-        <label>
-          Identificador (8 dígitos)
-          <input id="ean-input" type="text" maxlength="8" placeholder="ex: 40170725" />
-        </label>
-        <label>
-          Margem (px)
-          <input id="margem-input" type="number" min="0" max="2000" value="4" />
-        </label>
-        <label>
-          Largura da área (px)
-          <input id="area-input" type="number" min="1" max="2000" value="3" />
-        </label>
-        <label>
-          Altura (px)
-          <input id="altura-input" type="number" min="1" max="2000" value="50" />
-        </label>
-      </div>
+        <!-- GERAR -->
+        <section class="card">
+            <h2>1. Gerar código de barras (.PBM)</h2>
+            <div class="grid-form">
+                <label>
+                    Identificador (8 dígitos)
+                    <input id="ean-input" type="text" maxlength="8" placeholder="ex: 40170725" />
+                </label>
+                <label>
+                    Margem (px)
+                    <input id="margem-input" type="number" min="0" max="2000" value="4" />
+                </label>
+                <label>
+                    Largura da área (px)
+                    <input id="area-input" type="number" min="1" max="2000" value="3" />
+                </label>
+                <label>
+                    Altura (px)
+                    <input id="altura-input" type="number" min="1" max="2000" value="50" />
+                </label>
+            </div>
 
-      <div class="actions">
-        <button id="btn-gerar" disabled>Gerar PBM</button>
-        <button id="btn-dv" class="secondary" type="button" disabled>Calcular 8º dígito (7 dígitos)</button>
-        <button id="btn-baixar" class="secondary" type="button" disabled>Baixar .PBM</button>
-      </div>
+            <div class="actions actions-3">
+                <button id="btn-gerar" disabled>Gerar PBM</button>
+                <button id="btn-dv" class="secondary" type="button" disabled>Calcular 8º dígito (7 dígitos)</button>
+                <button id="btn-baixar" class="secondary" type="button" disabled>Baixar .PBM</button>
+            </div>
 
-      <div id="msg-gerar" class="msg muted"></div>
+            <div id="msg-gerar" class="msg muted"></div>
 
-      <div class="preview-box">
-        <canvas id="canvas-pbm" width="209" height="58"></canvas>
-        <span id="info-pbm" class="info-text">Nenhum PBM gerado ainda.</span>
-      </div>
-    </section>
+            <div class="preview-box">
+                <canvas id="canvas-pbm" width="209" height="58"></canvas>
+                <span id="info-pbm" class="info-text">Nenhum PBM gerado ainda.</span>
+            </div>
+        </section>
 
-    <!-- EXTRAIR -->
-    <section class="card">
-      <h2>2. Extrair identificador de um arquivo .PBM</h2>
-      <div class="actions">
-        <input id="file-pbm" type="file" accept=".pbm" disabled />
-        <button id="btn-extrair" disabled>Extrair código</button>
-      </div>
-      <div id="msg-extrair" class="msg muted"></div>
-    </section>
-  </div>
+        <!-- EXTRAIR -->
+        <section class="card">
+            <h2>2. Extrair identificador de um arquivo .PBM</h2>
+            <div class="actions">
+                <input id="file-pbm" type="file" accept=".pbm" disabled />
+                <button id="btn-extrair" disabled>Extrair código</button>
+            </div>
+            <div id="msg-extrair" class="msg muted"></div>
+        </section>
+    </div>
 
-  <!-- Importante: app.js antes de ean8.js para registrar Module.onRuntimeInitialized a tempo -->
-  <script src="js/app.js"></script>
-  <script src="ean8.js"></script>
+    <!-- Importante: app.js antes de ean8.js para registrar Module.onRuntimeInitialized a tempo -->
+    <script src="js/app.js"></script>
+    <script src="ean8.js"></script>
 </body>
+
 </html>
