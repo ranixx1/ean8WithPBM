@@ -36,3 +36,18 @@ unsigned char imagem_get(const Imagem *img, int x, int y) {
 void imagem_set(Imagem *img, int x, int y, unsigned char valor) {
     img->pixels[(size_t)y * img->largura + x] = valor;
 }
+
+int imagem_salvar_pbm(const Imagem *img, const char *nome_arquivo) {
+    FILE *f = fopen(nome_arquivo, "w");
+    if (f == NULL) return -1;
+
+    fprintf(f, "P1\n%d %d\n", img->largura, img->altura);
+    for (int y = 0; y < img->altura; y++) {
+        for (int x = 0; x < img->largura; x++)
+            fputc(imagem_get(img, x, y) ? '1' : '0', f);
+        fputc('\n', f);
+    }
+
+    /* fclose também pode falhar (disco cheio, por exemplo) */
+    return fclose(f) == 0 ? 0 : -1;
+}
