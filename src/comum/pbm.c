@@ -22,3 +22,9 @@ Imagem *imagem_criar(int largura, int altura) {
     }
     return img;
 }
+
+void imagem_liberar(Imagem *img) {
+    if (img == NULL) return;
+    free(img->pixels);
+    free(img);
+}
