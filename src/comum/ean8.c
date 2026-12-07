@@ -15,3 +15,6 @@ static const char *R_CODE[10] = {
     "1001110", "1010000", "1000100", "1001000", "1110100"
 };
 
+static const char *MARCADOR_BORDA  = "101";   /* início e fim */
+static const char *MARCADOR_CENTRO = "01010";
+
