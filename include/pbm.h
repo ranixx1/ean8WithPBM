@@ -8,5 +8,10 @@ typedef struct {
     unsigned char *pixels;  /* largura*altura bytes; 1 = preto, 0 = branco */
 } Imagem;
 
+/* Cria imagem toda branca. Retorna NULL se falhar. */
+Imagem *imagem_criar(int largura, int altura);
+
+/* Libera a imagem e seus pixels. Aceita NULL. */
+void imagem_liberar(Imagem *img);
 
 #endif
