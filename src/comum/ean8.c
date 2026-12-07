@@ -96,4 +96,16 @@ Ean8Status ean8_decodificar(const char *modulos, char *id) {
     return EAN8_OK;
 }
 
+const char *ean8_mensagem(Ean8Status status) {
+    switch (status) {
+        case EAN8_OK:                  return "ok";
+        case EAN8_NAO_NUMERICO:        return "o identificador contém valores não numéricos";
+        case EAN8_TAMANHO_INVALIDO:    return "o identificador deve ter exatamente 8 dígitos";
+        case EAN8_VERIFICADOR_INVALIDO:return "o dígito verificador é inválido";
+        case EAN8_MARCADOR_INVALIDO:   return "marcadores de início/centro/fim não encontrados";
+        case EAN8_DIGITO_DESCONHECIDO: return "sequência de barras não corresponde a nenhum dígito";
+    }
+    return "erro desconhecido";
+}
+
 
