@@ -27,3 +27,21 @@ int ean8_calcular_verificador(const char *id) {
     }
     return (10 - soma % 10) % 10;
 }
+
+Ean8Status ean8_validar(const char *id) {
+    size_t n = strlen(id);
+
+    for (size_t i = 0; i < n; i++)
+        if (!isdigit((unsigned char)id[i]))
+            return EAN8_NAO_NUMERICO;
+
+    if (n != EAN8_DIGITOS)
+        return EAN8_TAMANHO_INVALIDO;
+
+    if (ean8_calcular_verificador(id) != id[7] - '0')
+        return EAN8_VERIFICADOR_INVALIDO;
+
+    return EAN8_OK;
+}
+
+
